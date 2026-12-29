@@ -42,21 +42,21 @@ mwas_bacon <- function(mwas, fold) {
   dev.off()
   
   # Replace object
-  readr::write_rds(mwas, file= paste0("/lustre/home/tpyork/projects/preg-maternal/data_objects_pred/mwas_cv_train_", fold, ".rds"))
+  readr::write_rds(mwas, file= paste0("/lustre/home/tpyork/projects/preg-maternal/data_objects_cv/mwas_cv_train_", fold, ".rds"))
 }
 
 
 
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_1.rds"), fold = 1)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_2.rds"), fold = 2)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_3.rds"), fold = 3)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_4.rds"), fold = 4)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_5.rds"), fold = 5)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_6.rds"), fold = 6)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_7.rds"), fold = 7)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_8.rds"), fold = 8)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_9.rds"), fold = 9)
-mwas_bacon(mwas = readr::read_rds("data_objects_pred/mwas_cv_train_10.rds"), fold = 10)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_1.rds"), fold = 1)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_2.rds"), fold = 2)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_3.rds"), fold = 3)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_4.rds"), fold = 4)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_5.rds"), fold = 5)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_6.rds"), fold = 6)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_7.rds"), fold = 7)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_8.rds"), fold = 8)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_9.rds"), fold = 9)
+mwas_bacon(mwas = readr::read_rds("data_objects_cv/mwas_cv_train_10.rds"), fold = 10)
 
 
 

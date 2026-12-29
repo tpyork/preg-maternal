@@ -51,15 +51,41 @@ out_tbl <- tibble(
   )
 
 
-a <- 
 out_tbl %>% 
   group_by(markers) %>% 
-  summarise(mean_rsq = mean(rsq, na.rm = TRUE)) %>% 
-  mutate(markers = factor(markers, level = c("5", "10", "20", "50", "100", "200", "500", "1000", "1500", "2000", "3000", "4000", "5000"))) %>% 
-  ggplot(aes(x = markers, y = sqrt(mean_rsq))) +
-  geom_point(size = 3) +
-  labs(title = "Prediction of GAD", x = "Number of Markers", y = "Correlation") +
+  summarise(mean_rsq = mean(rsq, na.rm = TRUE),
+            mean_r   = sqrt(mean_rsq)) 
+
+
+
+
+
+
+a <- out_tbl %>% 
+  mutate(markers = factor(markers, 
+                        levels = c("5", "10", "20", "50", "100", "200",
+                                   "500", "1000", "1500", "2000",
+                                   "3000", "4000", "5000"))) %>% 
+  ggplot(aes(x = markers, y = sqrt(rsq))) +
+  
+  # individual points
+  geom_jitter(width = 0.15, alpha = 0.4, color = "gray50") +
+  
+  # mean ± standard error
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0.2) +
+  
+  # mean points
+  stat_summary(fun = mean, geom = "point", size = 3, color = "blue") +
+  
+  labs(
+    title = "Prediction of GAD",
+    x = "Number of Markers",
+    y = "Correlation"
+  ) +
   theme_minimal()
+
+
+
 
 ggsave(path     ="figures_cv",
        filename = "CV_number-of-markers.jpeg",

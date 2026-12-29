@@ -147,6 +147,7 @@ elastic_res <- tune_grid(
   grid      = elastic_grid_random
 )
 readr::write_rds(elastic_res, file = "data_objects_final/elastic_res_final.rds")
+elastic_res <- readr::read_rds(file = "data_objects_final/elastic_res_final.rds")
 
 
 #Choose model parameter set

@@ -37,7 +37,6 @@ fold <- 7
 gset.quant <- readr::read_rds(paste0("/lustre/home/tpyork/projects/preg-maternal/data_objects_pred/cv_train_", fold, ".rds"))
 
 
-
 # PROCESS DATA ----
 Mval <- getM(gset.quant)
 
